@@ -1,12 +1,6 @@
 import logging
 import os
 from pathlib import Path
-import config
-
-print("Script:", __file__)
-print("Config:", config.__file__)
-print("Value:", repr(config.IMAGE_INPUT_DIR))
-print("Env:", repr(os.environ.get("IMAGE_INPUT_DIR")))
 
 #Project Locations (only touch if modifying the project)
 FOLDER_ROOT = Path(__file__).parents[1]
