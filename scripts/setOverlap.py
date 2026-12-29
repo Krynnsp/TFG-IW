@@ -16,10 +16,10 @@ logger.info("\n\n") #Creates a bit of space between executions
 logger.info("Starting Script")
 
 #Location of the images (Change this for your own computer)
-IMAGE_INPUT_DIR = "/home/krynn/Public/BCSS/rgbs_colorNormalized"
 MASK_INPUT_DIR = "/home/krynn/Public/BCSS/Masks"
-IMAGE_OUTPUT_DIR = "/home/krynn/Public/BCSS/ExtendedImages"
 MASK_OUTPUT_DIR = "home/krynn/Public/BCSS/ExtendedMasks"
+IMAGE_INPUT_DIR = "/home/krynn/Public/BCSS/rgbs_colorNormalized"
+IMAGE_OUTPUT_DIR = "/home/krynn/Public/BCSS/ExtendedImages"
 
 mask_in = ""
 mask_out = ""
@@ -36,8 +36,14 @@ def check_directories() -> bool:
     all_files_exist = True
     logger.info("Validating mask image input folder.")
 
+    #Declaring global variables
+    global mask_in
+    global mask_out
+    global image_in
+    global image_out
+
     #Mask Input
-    mask_in = Path(IMAGE_INPUT_DIR)
+    mask_in = Path(MASK_INPUT_DIR)
     if not mask_in.is_dir():
         all_files_exist = False
         logger.critical(f"Mask input folder does not exist: {mask_in}")
@@ -45,7 +51,7 @@ def check_directories() -> bool:
         logger.info(f"Mask input folder found: {mask_in}")
 
     #Mask Output
-    mask_out = Path(IMAGE_OUTPUT_DIR)
+    mask_out = Path(MASK_OUTPUT_DIR)
     if not mask_out.is_dir():
         all_files_exist = False
         logger.critical(f"Mask output folder does not exist: {mask_out}")
