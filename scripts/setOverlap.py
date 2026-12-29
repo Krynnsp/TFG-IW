@@ -1,5 +1,6 @@
 import logging
 import os
+import sys
 from pathlib import Path
 
 #Project Locations (only touch if modifying the project)
@@ -16,8 +17,8 @@ logger.info("\n\n") #Creates a bit of space between executions
 logger.info("Starting Script")
 
 #Location of the images (Change this for your own computer)
-MASK_INPUT_DIR = "/home/krynn/Public/BCSS/Masks"
-MASK_OUTPUT_DIR = "home/krynn/Public/BCSS/ExtendedMasks"
+MASK_INPUT_DIR = "/home/krynn/Public/BCSS/masks"
+MASK_OUTPUT_DIR = "/home/krynn/Public/BCSS/ExtendedMasks"
 IMAGE_INPUT_DIR = "/home/krynn/Public/BCSS/rgbs_colorNormalized"
 IMAGE_OUTPUT_DIR = "/home/krynn/Public/BCSS/ExtendedImages"
 
@@ -29,8 +30,9 @@ image_out = ""
 
 
 def main():
-    print(check_directories())
-
+    if not check_directories():
+        logger.critical("One of the output directories does not exist.")
+        sys.exit("One of the output directories does not exist. Check Overlap.log to find which ones.")
 #Used to check if the I/O directories exists. Returns False if any location is invalid, and True in EOC. Also writes in the log the result of each operation.
 def check_directories() -> bool:
     all_files_exist = True
