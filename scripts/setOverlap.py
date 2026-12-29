@@ -4,11 +4,6 @@ import sys
 from pathlib import Path
 from PIL import Image, UnidentifiedImageError
 
-# BORRAR EN CUANTO ACABES
-#TEST_IMAGE = ("/home/krynn/Desktop/chico1.png")
-TEST_IMAGE = "/home/krynn/Public/BCSS/rgbs_colorNormalized/TCGA-A2-A0CM-DX1_xmin18562_ymin56852_MPP-0.2500.png"
-
-
 # Project Locations (only touch if modifying the project)
 FOLDER_ROOT = Path(__file__).parents[1]
 LOGGER_LOCATION = FOLDER_ROOT / "logs" / "Overlap.log"
